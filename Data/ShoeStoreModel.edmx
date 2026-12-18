@@ -1,0 +1,801 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="ShoeStore.Data.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008">
+  <EntityContainer Name="ShoeStoreDataStoreContainer">
+    <EntitySet Name="category" EntityType="ShoeStore.Data.Store.category" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="customer_order" EntityType="ShoeStore.Data.Store.customer_order" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="manufacturer" EntityType="ShoeStore.Data.Store.manufacturer" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="order_item" EntityType="ShoeStore.Data.Store.order_item" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="order_status" EntityType="ShoeStore.Data.Store.order_status" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="pickup_point" EntityType="ShoeStore.Data.Store.pickup_point" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="product" EntityType="ShoeStore.Data.Store.product" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="product_stock" EntityType="ShoeStore.Data.Store.product_stock" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="supplier" EntityType="ShoeStore.Data.Store.supplier" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="unit" EntityType="ShoeStore.Data.Store.unit" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="user" EntityType="ShoeStore.Data.Store.user" store:Type="Tables" Schema="dbo"/>
+    <EntitySet Name="user_role" EntityType="ShoeStore.Data.Store.user_role" store:Type="Tables" Schema="dbo"/>
+    <AssociationSet Name="FK__app_user__role_i__5629CD9C" Association="ShoeStore.Data.Store.FK__app_user__role_i__5629CD9C">
+      <End Role="user_role" EntitySet="user_role"/>
+      <End Role="user" EntitySet="user"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___custo__5FB337D6" Association="ShoeStore.Data.Store.FK__customer___custo__5FB337D6">
+      <End Role="user" EntitySet="user"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___picku__5EBF139D" Association="ShoeStore.Data.Store.FK__customer___picku__5EBF139D">
+      <End Role="pickup_point" EntitySet="pickup_point"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___statu__60A75C0F" Association="ShoeStore.Data.Store.FK__customer___statu__60A75C0F">
+      <End Role="order_status" EntitySet="order_status"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__order_ite__order__6477ECF3" Association="ShoeStore.Data.Store.FK__order_ite__order__6477ECF3">
+      <End Role="customer_order" EntitySet="customer_order"/>
+      <End Role="order_item" EntitySet="order_item"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__order_item__sku__656C112C" Association="ShoeStore.Data.Store.FK__order_item__sku__656C112C">
+      <End Role="product" EntitySet="product"/>
+      <End Role="order_item" EntitySet="order_item"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__categor__46E78A0C" Association="ShoeStore.Data.Store.FK__product__categor__46E78A0C">
+      <End Role="category" EntitySet="category"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__manufac__45F365D3" Association="ShoeStore.Data.Store.FK__product__manufac__45F365D3">
+      <End Role="manufacturer" EntitySet="manufacturer"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__supplie__44FF419A" Association="ShoeStore.Data.Store.FK__product__supplie__44FF419A">
+      <End Role="supplier" EntitySet="supplier"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__unit_id__4316F928" Association="ShoeStore.Data.Store.FK__product__unit_id__4316F928">
+      <End Role="unit" EntitySet="unit"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product_sto__sku__4D94879B" Association="ShoeStore.Data.Store.FK__product_sto__sku__4D94879B">
+      <End Role="product" EntitySet="product"/>
+      <End Role="product_stock" EntitySet="product_stock"/>
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="category">
+    <Key>
+      <PropertyRef Name="category_id"/>
+    </Key>
+    <Property Name="category_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <EntityType Name="customer_order">
+    <Key>
+      <PropertyRef Name="order_id"/>
+    </Key>
+    <Property Name="order_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="ordered_on" Type="date"/>
+    <Property Name="delivery_on" Type="date" Nullable="false"/>
+    <Property Name="pickup_point_id" Type="int" Nullable="false"/>
+    <Property Name="customer_id" Type="int" Nullable="false"/>
+    <Property Name="pickup_code" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <Property Name="status_id" Type="int" Nullable="false"/>
+  </EntityType>
+  <EntityType Name="manufacturer">
+    <Key>
+      <PropertyRef Name="manufacturer_id"/>
+    </Key>
+    <Property Name="manufacturer_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <EntityType Name="order_item">
+    <Key>
+      <PropertyRef Name="order_id"/>
+      <PropertyRef Name="sku"/>
+    </Key>
+    <Property Name="order_id" Type="int" Nullable="false"/>
+    <Property Name="sku" Type="nvarchar" Nullable="false" MaxLength="32"/>
+    <Property Name="quantity" Type="int" Nullable="false"/>
+  </EntityType>
+  <EntityType Name="order_status">
+    <Key>
+      <PropertyRef Name="status_id"/>
+    </Key>
+    <Property Name="status_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <EntityType Name="pickup_point">
+    <Key>
+      <PropertyRef Name="pickup_point_id"/>
+    </Key>
+    <Property Name="pickup_point_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="address" Type="nvarchar" Nullable="false" MaxLength="250"/>
+  </EntityType>
+  <EntityType Name="product">
+    <Key>
+      <PropertyRef Name="sku"/>
+    </Key>
+    <Property Name="sku" Type="nvarchar" Nullable="false" MaxLength="32"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <Property Name="unit_id" Type="int" Nullable="false"/>
+    <Property Name="price" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+    <Property Name="supplier_id" Type="int" Nullable="false"/>
+    <Property Name="manufacturer_id" Type="int" Nullable="false"/>
+    <Property Name="category_id" Type="int" Nullable="false"/>
+    <Property Name="discount_pct" Type="decimal" Nullable="false" Precision="5" Scale="2"/>
+    <Property Name="size_from" Type="int" Nullable="false"/>
+    <Property Name="size_to" Type="int" Nullable="false"/>
+    <Property Name="description" Type="nvarchar" Nullable="false" MaxLength="500"/>
+    <Property Name="product_id" Type="int" Nullable="false"/>
+    <Property Name="photo_path" Type="nvarchar" MaxLength="260"/>
+  </EntityType>
+  <EntityType Name="product_stock">
+    <Key>
+      <PropertyRef Name="sku"/>
+      <PropertyRef Name="shoe_size"/>
+    </Key>
+    <Property Name="sku" Type="nvarchar" Nullable="false" MaxLength="32"/>
+    <Property Name="shoe_size" Type="int" Nullable="false"/>
+    <Property Name="quantity" Type="int" Nullable="false"/>
+  </EntityType>
+  <EntityType Name="supplier">
+    <Key>
+      <PropertyRef Name="supplier_id"/>
+    </Key>
+    <Property Name="supplier_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <EntityType Name="unit">
+    <Key>
+      <PropertyRef Name="unit_id"/>
+    </Key>
+    <Property Name="unit_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <EntityType Name="user">
+    <Key>
+      <PropertyRef Name="user_id"/>
+    </Key>
+    <Property Name="user_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="role_id" Type="int" Nullable="false"/>
+    <Property Name="full_name" Type="nvarchar" Nullable="false" MaxLength="200"/>
+    <Property Name="login" Type="nvarchar" Nullable="false" MaxLength="256"/>
+    <Property Name="password_hash" Type="nvarchar" Nullable="false" MaxLength="200"/>
+  </EntityType>
+  <EntityType Name="user_role">
+    <Key>
+      <PropertyRef Name="role_id"/>
+    </Key>
+    <Property Name="role_id" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+  </EntityType>
+  <Association Name="FK__app_user__role_i__5629CD9C">
+    <End Role="user_role" Type="ShoeStore.Data.Store.user_role" Multiplicity="1"/>
+    <End Role="user" Type="ShoeStore.Data.Store.user" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="user_role">
+        <PropertyRef Name="role_id"/>
+      </Principal>
+      <Dependent Role="user">
+        <PropertyRef Name="role_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___custo__5FB337D6">
+    <End Role="user" Type="ShoeStore.Data.Store.user" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.Store.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="user">
+        <PropertyRef Name="user_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="customer_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___picku__5EBF139D">
+    <End Role="pickup_point" Type="ShoeStore.Data.Store.pickup_point" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.Store.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="pickup_point">
+        <PropertyRef Name="pickup_point_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="pickup_point_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___statu__60A75C0F">
+    <End Role="order_status" Type="ShoeStore.Data.Store.order_status" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.Store.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="order_status">
+        <PropertyRef Name="status_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="status_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_ite__order__6477ECF3">
+    <End Role="customer_order" Type="ShoeStore.Data.Store.customer_order" Multiplicity="1">
+      <OnDelete Action="Cascade"/>
+    </End>
+    <End Role="order_item" Type="ShoeStore.Data.Store.order_item" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="customer_order">
+        <PropertyRef Name="order_id"/>
+      </Principal>
+      <Dependent Role="order_item">
+        <PropertyRef Name="order_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_item__sku__656C112C">
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="1"/>
+    <End Role="order_item" Type="ShoeStore.Data.Store.order_item" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="product">
+        <PropertyRef Name="sku"/>
+      </Principal>
+      <Dependent Role="order_item">
+        <PropertyRef Name="sku"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__categor__46E78A0C">
+    <End Role="category" Type="ShoeStore.Data.Store.category" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="category">
+        <PropertyRef Name="category_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="category_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__manufac__45F365D3">
+    <End Role="manufacturer" Type="ShoeStore.Data.Store.manufacturer" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="manufacturer">
+        <PropertyRef Name="manufacturer_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="manufacturer_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__supplie__44FF419A">
+    <End Role="supplier" Type="ShoeStore.Data.Store.supplier" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="supplier">
+        <PropertyRef Name="supplier_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="supplier_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__unit_id__4316F928">
+    <End Role="unit" Type="ShoeStore.Data.Store.unit" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="unit">
+        <PropertyRef Name="unit_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="unit_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product_sto__sku__4D94879B">
+    <End Role="product" Type="ShoeStore.Data.Store.product" Multiplicity="1">
+      <OnDelete Action="Cascade"/>
+    </End>
+    <End Role="product_stock" Type="ShoeStore.Data.Store.product_stock" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="product">
+        <PropertyRef Name="sku"/>
+      </Principal>
+      <Dependent Role="product_stock">
+        <PropertyRef Name="sku"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  </Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <Schema xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" Namespace="ShoeStore.Data" Alias="Self" p1:UseStrongSpatialTypes="false">
+  <EntityContainer Name="ShoeStoreEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="category" EntityType="ShoeStore.Data.category"/>
+    <EntitySet Name="customer_order" EntityType="ShoeStore.Data.customer_order"/>
+    <EntitySet Name="manufacturer" EntityType="ShoeStore.Data.manufacturer"/>
+    <EntitySet Name="order_item" EntityType="ShoeStore.Data.order_item"/>
+    <EntitySet Name="order_status" EntityType="ShoeStore.Data.order_status"/>
+    <EntitySet Name="pickup_point" EntityType="ShoeStore.Data.pickup_point"/>
+    <EntitySet Name="product" EntityType="ShoeStore.Data.product"/>
+    <EntitySet Name="product_stock" EntityType="ShoeStore.Data.product_stock"/>
+    <EntitySet Name="supplier" EntityType="ShoeStore.Data.supplier"/>
+    <EntitySet Name="unit" EntityType="ShoeStore.Data.unit"/>
+    <EntitySet Name="user" EntityType="ShoeStore.Data.user"/>
+    <EntitySet Name="user_role" EntityType="ShoeStore.Data.user_role"/>
+    <AssociationSet Name="FK__product__categor__46E78A0C" Association="ShoeStore.Data.FK__product__categor__46E78A0C">
+      <End Role="category" EntitySet="category"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___custo__5FB337D6" Association="ShoeStore.Data.FK__customer___custo__5FB337D6">
+      <End Role="user" EntitySet="user"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___picku__5EBF139D" Association="ShoeStore.Data.FK__customer___picku__5EBF139D">
+      <End Role="pickup_point" EntitySet="pickup_point"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__customer___statu__60A75C0F" Association="ShoeStore.Data.FK__customer___statu__60A75C0F">
+      <End Role="order_status" EntitySet="order_status"/>
+      <End Role="customer_order" EntitySet="customer_order"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__order_ite__order__6477ECF3" Association="ShoeStore.Data.FK__order_ite__order__6477ECF3">
+      <End Role="customer_order" EntitySet="customer_order"/>
+      <End Role="order_item" EntitySet="order_item"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__manufac__45F365D3" Association="ShoeStore.Data.FK__product__manufac__45F365D3">
+      <End Role="manufacturer" EntitySet="manufacturer"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__order_item__sku__656C112C" Association="ShoeStore.Data.FK__order_item__sku__656C112C">
+      <End Role="product" EntitySet="product"/>
+      <End Role="order_item" EntitySet="order_item"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__supplie__44FF419A" Association="ShoeStore.Data.FK__product__supplie__44FF419A">
+      <End Role="supplier" EntitySet="supplier"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product__unit_id__4316F928" Association="ShoeStore.Data.FK__product__unit_id__4316F928">
+      <End Role="unit" EntitySet="unit"/>
+      <End Role="product" EntitySet="product"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__product_sto__sku__4D94879B" Association="ShoeStore.Data.FK__product_sto__sku__4D94879B">
+      <End Role="product" EntitySet="product"/>
+      <End Role="product_stock" EntitySet="product_stock"/>
+    </AssociationSet>
+    <AssociationSet Name="FK__app_user__role_i__5629CD9C" Association="ShoeStore.Data.FK__app_user__role_i__5629CD9C">
+      <End Role="user_role" EntitySet="user_role"/>
+      <End Role="user" EntitySet="user"/>
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="category">
+    <Key>
+      <PropertyRef Name="category_id"/>
+    </Key>
+    <Property Name="category_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__product__categor__46E78A0C" FromRole="category" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="customer_order">
+    <Key>
+      <PropertyRef Name="order_id"/>
+    </Key>
+    <Property Name="order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="ordered_on" Type="DateTime"/>
+    <Property Name="delivery_on" Type="DateTime" Nullable="false"/>
+    <Property Name="pickup_point_id" Type="Int32" Nullable="false"/>
+    <Property Name="customer_id" Type="Int32" Nullable="false"/>
+    <Property Name="pickup_code" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false"/>
+    <Property Name="status_id" Type="Int32" Nullable="false"/>
+    <NavigationProperty Name="user" Relationship="ShoeStore.Data.FK__customer___custo__5FB337D6" FromRole="customer_order" ToRole="user"/>
+    <NavigationProperty Name="pickup_point" Relationship="ShoeStore.Data.FK__customer___picku__5EBF139D" FromRole="customer_order" ToRole="pickup_point"/>
+    <NavigationProperty Name="order_status" Relationship="ShoeStore.Data.FK__customer___statu__60A75C0F" FromRole="customer_order" ToRole="order_status"/>
+    <NavigationProperty Name="order_item" Relationship="ShoeStore.Data.FK__order_ite__order__6477ECF3" FromRole="customer_order" ToRole="order_item"/>
+  </EntityType>
+  <EntityType Name="manufacturer">
+    <Key>
+      <PropertyRef Name="manufacturer_id"/>
+    </Key>
+    <Property Name="manufacturer_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__product__manufac__45F365D3" FromRole="manufacturer" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="order_item">
+    <Key>
+      <PropertyRef Name="order_id"/>
+      <PropertyRef Name="sku"/>
+    </Key>
+    <Property Name="order_id" Type="Int32" Nullable="false"/>
+    <Property Name="sku" Type="String" Nullable="false" MaxLength="32" Unicode="true" FixedLength="false"/>
+    <Property Name="quantity" Type="Int32" Nullable="false"/>
+    <NavigationProperty Name="customer_order" Relationship="ShoeStore.Data.FK__order_ite__order__6477ECF3" FromRole="order_item" ToRole="customer_order"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__order_item__sku__656C112C" FromRole="order_item" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="order_status">
+    <Key>
+      <PropertyRef Name="status_id"/>
+    </Key>
+    <Property Name="status_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="customer_order" Relationship="ShoeStore.Data.FK__customer___statu__60A75C0F" FromRole="order_status" ToRole="customer_order"/>
+  </EntityType>
+  <EntityType Name="pickup_point">
+    <Key>
+      <PropertyRef Name="pickup_point_id"/>
+    </Key>
+    <Property Name="pickup_point_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="address" Type="String" Nullable="false" MaxLength="250" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="customer_order" Relationship="ShoeStore.Data.FK__customer___picku__5EBF139D" FromRole="pickup_point" ToRole="customer_order"/>
+  </EntityType>
+  <EntityType Name="product">
+    <Key>
+      <PropertyRef Name="sku"/>
+    </Key>
+    <Property Name="sku" Type="String" Nullable="false" MaxLength="32" Unicode="true" FixedLength="false"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <Property Name="unit_id" Type="Int32" Nullable="false"/>
+    <Property Name="price" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+    <Property Name="supplier_id" Type="Int32" Nullable="false"/>
+    <Property Name="manufacturer_id" Type="Int32" Nullable="false"/>
+    <Property Name="category_id" Type="Int32" Nullable="false"/>
+    <Property Name="discount_pct" Type="Decimal" Nullable="false" Precision="5" Scale="2"/>
+    <Property Name="size_from" Type="Int32" Nullable="false"/>
+    <Property Name="size_to" Type="Int32" Nullable="false"/>
+    <Property Name="description" Type="String" Nullable="false" MaxLength="500" Unicode="true" FixedLength="false"/>
+    <Property Name="product_id" Type="Int32" Nullable="false"/>
+    <Property Name="photo_path" Type="String" MaxLength="260" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="category" Relationship="ShoeStore.Data.FK__product__categor__46E78A0C" FromRole="product" ToRole="category"/>
+    <NavigationProperty Name="manufacturer" Relationship="ShoeStore.Data.FK__product__manufac__45F365D3" FromRole="product" ToRole="manufacturer"/>
+    <NavigationProperty Name="order_item" Relationship="ShoeStore.Data.FK__order_item__sku__656C112C" FromRole="product" ToRole="order_item"/>
+    <NavigationProperty Name="supplier" Relationship="ShoeStore.Data.FK__product__supplie__44FF419A" FromRole="product" ToRole="supplier"/>
+    <NavigationProperty Name="unit" Relationship="ShoeStore.Data.FK__product__unit_id__4316F928" FromRole="product" ToRole="unit"/>
+    <NavigationProperty Name="product_stock" Relationship="ShoeStore.Data.FK__product_sto__sku__4D94879B" FromRole="product" ToRole="product_stock"/>
+  </EntityType>
+  <EntityType Name="product_stock">
+    <Key>
+      <PropertyRef Name="sku"/>
+      <PropertyRef Name="shoe_size"/>
+    </Key>
+    <Property Name="sku" Type="String" Nullable="false" MaxLength="32" Unicode="true" FixedLength="false"/>
+    <Property Name="shoe_size" Type="Int32" Nullable="false"/>
+    <Property Name="quantity" Type="Int32" Nullable="false"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__product_sto__sku__4D94879B" FromRole="product_stock" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="supplier">
+    <Key>
+      <PropertyRef Name="supplier_id"/>
+    </Key>
+    <Property Name="supplier_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__product__supplie__44FF419A" FromRole="supplier" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="unit">
+    <Key>
+      <PropertyRef Name="unit_id"/>
+    </Key>
+    <Property Name="unit_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="product" Relationship="ShoeStore.Data.FK__product__unit_id__4316F928" FromRole="unit" ToRole="product"/>
+  </EntityType>
+  <EntityType Name="user">
+    <Key>
+      <PropertyRef Name="user_id"/>
+    </Key>
+    <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="role_id" Type="Int32" Nullable="false"/>
+    <Property Name="full_name" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false"/>
+    <Property Name="login" Type="String" Nullable="false" MaxLength="256" Unicode="true" FixedLength="false"/>
+    <Property Name="password_hash" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="customer_order" Relationship="ShoeStore.Data.FK__customer___custo__5FB337D6" FromRole="user" ToRole="customer_order"/>
+    <NavigationProperty Name="user_role" Relationship="ShoeStore.Data.FK__app_user__role_i__5629CD9C" FromRole="user" ToRole="user_role"/>
+  </EntityType>
+  <EntityType Name="user_role">
+    <Key>
+      <PropertyRef Name="role_id"/>
+    </Key>
+    <Property Name="role_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+    <NavigationProperty Name="user" Relationship="ShoeStore.Data.FK__app_user__role_i__5629CD9C" FromRole="user_role" ToRole="user"/>
+  </EntityType>
+  <Association Name="FK__product__categor__46E78A0C">
+    <End Role="category" Type="ShoeStore.Data.category" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="category">
+        <PropertyRef Name="category_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="category_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___custo__5FB337D6">
+    <End Role="user" Type="ShoeStore.Data.user" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="user">
+        <PropertyRef Name="user_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="customer_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___picku__5EBF139D">
+    <End Role="pickup_point" Type="ShoeStore.Data.pickup_point" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="pickup_point">
+        <PropertyRef Name="pickup_point_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="pickup_point_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__customer___statu__60A75C0F">
+    <End Role="order_status" Type="ShoeStore.Data.order_status" Multiplicity="1"/>
+    <End Role="customer_order" Type="ShoeStore.Data.customer_order" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="order_status">
+        <PropertyRef Name="status_id"/>
+      </Principal>
+      <Dependent Role="customer_order">
+        <PropertyRef Name="status_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_ite__order__6477ECF3">
+    <End Role="customer_order" Type="ShoeStore.Data.customer_order" Multiplicity="1">
+      <OnDelete Action="Cascade"/>
+    </End>
+    <End Role="order_item" Type="ShoeStore.Data.order_item" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="customer_order">
+        <PropertyRef Name="order_id"/>
+      </Principal>
+      <Dependent Role="order_item">
+        <PropertyRef Name="order_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__manufac__45F365D3">
+    <End Role="manufacturer" Type="ShoeStore.Data.manufacturer" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="manufacturer">
+        <PropertyRef Name="manufacturer_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="manufacturer_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_item__sku__656C112C">
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="1"/>
+    <End Role="order_item" Type="ShoeStore.Data.order_item" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="product">
+        <PropertyRef Name="sku"/>
+      </Principal>
+      <Dependent Role="order_item">
+        <PropertyRef Name="sku"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__supplie__44FF419A">
+    <End Role="supplier" Type="ShoeStore.Data.supplier" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="supplier">
+        <PropertyRef Name="supplier_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="supplier_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product__unit_id__4316F928">
+    <End Role="unit" Type="ShoeStore.Data.unit" Multiplicity="1"/>
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="unit">
+        <PropertyRef Name="unit_id"/>
+      </Principal>
+      <Dependent Role="product">
+        <PropertyRef Name="unit_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__product_sto__sku__4D94879B">
+    <End Role="product" Type="ShoeStore.Data.product" Multiplicity="1">
+      <OnDelete Action="Cascade"/>
+    </End>
+    <End Role="product_stock" Type="ShoeStore.Data.product_stock" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="product">
+        <PropertyRef Name="sku"/>
+      </Principal>
+      <Dependent Role="product_stock">
+        <PropertyRef Name="sku"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__app_user__role_i__5629CD9C">
+    <End Role="user_role" Type="ShoeStore.Data.user_role" Multiplicity="1"/>
+    <End Role="user" Type="ShoeStore.Data.user" Multiplicity="*"/>
+    <ReferentialConstraint>
+      <Principal Role="user_role">
+        <PropertyRef Name="role_id"/>
+      </Principal>
+      <Dependent Role="user">
+        <PropertyRef Name="role_id"/>
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+  <EntityContainerMapping StorageEntityContainer="ShoeStoreDataStoreContainer" CdmEntityContainer="ShoeStoreEntities">
+    <EntitySetMapping Name="category">
+      <EntityTypeMapping TypeName="ShoeStore.Data.category">
+        <MappingFragment StoreEntitySet="category">
+          <ScalarProperty Name="category_id" ColumnName="category_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="customer_order">
+      <EntityTypeMapping TypeName="ShoeStore.Data.customer_order">
+        <MappingFragment StoreEntitySet="customer_order">
+          <ScalarProperty Name="order_id" ColumnName="order_id"/>
+          <ScalarProperty Name="ordered_on" ColumnName="ordered_on"/>
+          <ScalarProperty Name="delivery_on" ColumnName="delivery_on"/>
+          <ScalarProperty Name="pickup_point_id" ColumnName="pickup_point_id"/>
+          <ScalarProperty Name="customer_id" ColumnName="customer_id"/>
+          <ScalarProperty Name="pickup_code" ColumnName="pickup_code"/>
+          <ScalarProperty Name="status_id" ColumnName="status_id"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="manufacturer">
+      <EntityTypeMapping TypeName="ShoeStore.Data.manufacturer">
+        <MappingFragment StoreEntitySet="manufacturer">
+          <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="order_item">
+      <EntityTypeMapping TypeName="ShoeStore.Data.order_item">
+        <MappingFragment StoreEntitySet="order_item">
+          <ScalarProperty Name="order_id" ColumnName="order_id"/>
+          <ScalarProperty Name="sku" ColumnName="sku"/>
+          <ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="order_status">
+      <EntityTypeMapping TypeName="ShoeStore.Data.order_status">
+        <MappingFragment StoreEntitySet="order_status">
+          <ScalarProperty Name="status_id" ColumnName="status_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="pickup_point">
+      <EntityTypeMapping TypeName="ShoeStore.Data.pickup_point">
+        <MappingFragment StoreEntitySet="pickup_point">
+          <ScalarProperty Name="pickup_point_id" ColumnName="pickup_point_id"/>
+          <ScalarProperty Name="address" ColumnName="address"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="product">
+      <EntityTypeMapping TypeName="ShoeStore.Data.product">
+        <MappingFragment StoreEntitySet="product">
+          <ScalarProperty Name="sku" ColumnName="sku"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+          <ScalarProperty Name="unit_id" ColumnName="unit_id"/>
+          <ScalarProperty Name="price" ColumnName="price"/>
+          <ScalarProperty Name="supplier_id" ColumnName="supplier_id"/>
+          <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id"/>
+          <ScalarProperty Name="category_id" ColumnName="category_id"/>
+          <ScalarProperty Name="discount_pct" ColumnName="discount_pct"/>
+          <ScalarProperty Name="size_from" ColumnName="size_from"/>
+          <ScalarProperty Name="size_to" ColumnName="size_to"/>
+          <ScalarProperty Name="description" ColumnName="description"/>
+          <ScalarProperty Name="product_id" ColumnName="product_id"/>
+          <ScalarProperty Name="photo_path" ColumnName="photo_path"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="product_stock">
+      <EntityTypeMapping TypeName="ShoeStore.Data.product_stock">
+        <MappingFragment StoreEntitySet="product_stock">
+          <ScalarProperty Name="sku" ColumnName="sku"/>
+          <ScalarProperty Name="shoe_size" ColumnName="shoe_size"/>
+          <ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="supplier">
+      <EntityTypeMapping TypeName="ShoeStore.Data.supplier">
+        <MappingFragment StoreEntitySet="supplier">
+          <ScalarProperty Name="supplier_id" ColumnName="supplier_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="unit">
+      <EntityTypeMapping TypeName="ShoeStore.Data.unit">
+        <MappingFragment StoreEntitySet="unit">
+          <ScalarProperty Name="unit_id" ColumnName="unit_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="user">
+      <EntityTypeMapping TypeName="ShoeStore.Data.user">
+        <MappingFragment StoreEntitySet="user">
+          <ScalarProperty Name="user_id" ColumnName="user_id"/>
+          <ScalarProperty Name="role_id" ColumnName="role_id"/>
+          <ScalarProperty Name="full_name" ColumnName="full_name"/>
+          <ScalarProperty Name="login" ColumnName="login"/>
+          <ScalarProperty Name="password_hash" ColumnName="password_hash"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="user_role">
+      <EntityTypeMapping TypeName="ShoeStore.Data.user_role">
+        <MappingFragment StoreEntitySet="user_role">
+          <ScalarProperty Name="role_id" ColumnName="role_id"/>
+          <ScalarProperty Name="name" ColumnName="name"/>
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer>
+    <edmx:Connection>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly"/>
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None"/>
+        <edmx:DesignerProperty Name="EnablePluralization" Value="False"/>
+        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="True"/>
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+    <edmx:Diagrams>
+      <edmx:Diagram DiagramId="264a55955036432294b57ff77cc3f150" Name="ShoeStoreModel" ZoomLevel="80">
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.category" Width="2.10" PointX="0.6" PointY="0.7" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.manufacturer" Width="2.10" PointX="0.6" PointY="2.2" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.supplier" Width="2.10" PointX="0.6" PointY="3.7" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.unit" Width="2.10" PointX="0.6" PointY="5.2" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.product" Width="2.10" PointX="3.1" PointY="1.7" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.product_stock" Width="2.10" PointX="3.1" PointY="6.0" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.order_item" Width="2.10" PointX="5.7" PointY="0.6" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.order_status" Width="2.10" PointX="5.7" PointY="3.6" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.pickup_point" Width="2.10" PointX="5.7" PointY="5.3" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.customer_order" Width="2.10" PointX="8.3" PointY="1.7" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.user" Width="2.10" PointX="8.3" PointY="5.2" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="ShoeStore.Data.user_role" Width="2.10" PointX="8.3" PointY="8.2" IsExpanded="true"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__product__categor__46E78A0C" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__customer___custo__5FB337D6" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__customer___picku__5EBF139D" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__customer___statu__60A75C0F" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__order_ite__order__6477ECF3" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__product__manufac__45F365D3" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__order_item__sku__656C112C" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__product__supplie__44FF419A" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__product__unit_id__4316F928" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__product_sto__sku__4D94879B" ManuallyRouted="false"/>
+        <edmx:AssociationConnector Association="ShoeStore.Data.FK__app_user__role_i__5629CD9C" ManuallyRouted="false"/>
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

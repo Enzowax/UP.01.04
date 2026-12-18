@@ -1,0 +1,38 @@
+<Window x:Class="ShoeStore.OrderWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="Assets/Icon.ico"
+        Width="630" Height="580" MinWidth="580" MinHeight="410" WindowStartupLocation="CenterOwner"
+        FontFamily="Times New Roman" FontSize="17" Language="ru-RU" Foreground="{StaticResource Ink}">
+    <DockPanel>
+        <Border Background="{StaticResource Lime}" DockPanel.Dock="Top" Padding="22,13">
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="25" FontWeight="Bold"/>
+        </Border>
+        <DockPanel DockPanel.Dock="Bottom" Margin="22,10,22,18">
+            <Button Content="Назад" IsCancel="True" DockPanel.Dock="Left"/>
+            <Button Content="Сохранить" Style="{StaticResource PrimaryButton}" Click="Save_Click" DockPanel.Dock="Right"/>
+            <Button x:Name="DeleteButton" Content="Удалить заказ" Click="Delete_Click" Foreground="DarkRed" HorizontalAlignment="Center"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="22,10">
+            <StackPanel>
+                <TextBlock Text="Артикул и количество" Margin="0,0,0,5"/>
+                <StackPanel x:Name="Lines"/>
+                <Button Content="Добавить позицию" Click="AddLine_Click" HorizontalAlignment="Left" Margin="0,4"/>
+                <TextBlock Text="Статус заказа" Margin="0,8,0,0"/>
+                <ComboBox x:Name="Status" DisplayMemberPath="name" SelectedValuePath="status_id"/>
+                <TextBlock Text="Адрес пункта выдачи" Margin="0,8,0,0"/>
+                <ComboBox x:Name="Point" DisplayMemberPath="address" SelectedValuePath="pickup_point_id"/>
+                <TextBlock Text="Покупатель" Margin="0,8,0,0"/>
+                <ComboBox x:Name="Customer" DisplayMemberPath="full_name" SelectedValuePath="user_id"/>
+                <UniformGrid Columns="2" Margin="0,12,0,0">
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="Дата заказа"/>
+                        <DatePicker x:Name="Ordered" DateValidationError="InvalidDate"/>
+                    </StackPanel>
+                    <StackPanel Margin="8,0,0,0">
+                        <TextBlock Text="Дата выдачи"/>
+                        <DatePicker x:Name="Delivery" DateValidationError="InvalidDate"/>
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

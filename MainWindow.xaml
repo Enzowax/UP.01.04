@@ -1,0 +1,10 @@
+﻿<Window x:Class="ShoeStore.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+        Title="Обувь — Вход" Icon="Assets/Icon.ico" Width="1080" Height="760"
+        MinWidth="820" MinHeight="620" WindowStartupLocation="CenterScreen"
+        Background="White" Foreground="{StaticResource Ink}" FontFamily="Times New Roman"
+        FontSize="17" Language="ru-RU">
+    <Frame x:Name="Screen" NavigationUIVisibility="Hidden" JournalOwnership="OwnsJournal"
+           LoadCompleted="Screen_LoadCompleted"/>
+</Window>
