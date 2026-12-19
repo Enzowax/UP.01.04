@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(ServiceMonitor LANGUAGES CXX)
+add_executable(ServiceMonitor ServiceMonitor.cpp)
+target_compile_features(ServiceMonitor PRIVATE cxx_std_17)
+target_link_libraries(ServiceMonitor PRIVATE advapi32)

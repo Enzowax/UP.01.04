@@ -15,7 +15,10 @@
             <StackPanel>
                 <TextBlock Text="Артикул и количество" Margin="0,0,0,5"/>
                 <StackPanel x:Name="Lines"/>
-                <Button Content="Добавить позицию" Click="AddLine_Click" HorizontalAlignment="Left" Margin="0,4"/>
+                <StackPanel Orientation="Horizontal" Margin="0,4">
+                    <Button Content="Добавить позицию" Click="AddLine_Click"/>
+                    <Button Content="Рассчитать закупку" Click="Calculate_Click" Margin="10,0,0,0"/>
+                </StackPanel>
                 <TextBlock Text="Статус заказа" Margin="0,8,0,0"/>
                 <ComboBox x:Name="Status" DisplayMemberPath="name" SelectedValuePath="status_id"/>
                 <TextBlock Text="Адрес пункта выдачи" Margin="0,8,0,0"/>

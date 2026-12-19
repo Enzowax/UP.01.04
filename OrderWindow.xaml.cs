@@ -63,26 +63,67 @@ public partial class OrderWindow : Window
         Error("Укажите существующую дату в формате ДД.ММ.ГГГГ или выберите её в календаре.");
     }
 
+    private Dictionary<string, int>? ReadItems()
+    {
+        if (Lines.Children.Count == 0)
+        { Error("Добавьте хотя бы одну позицию заказа."); return null; }
+
+        var items = new Dictionary<string, int>();
+        foreach (DockPanel row in Lines.Children)
+        {
+            if (((ComboBox)row.Children[2]).SelectedItem is not string sku)
+            { Error("Выберите артикул в каждой строке или уберите незаполненную позицию."); return null; }
+            if (!int.TryParse(((TextBox)row.Children[1]).Text, out int quantity) || quantity <= 0)
+            { Error("Для каждого артикула укажите целое количество больше нуля."); return null; }
+            if (items.ContainsKey(sku))
+            { Error($"Артикул {sku} повторяется. Укажите общее количество в одной строке."); return null; }
+            items.Add(sku, quantity);
+        }
+        return items;
+    }
+
+    private void Calculate_Click(object sender, RoutedEventArgs e)
+    {
+        var items = ReadItems();
+        if (items == null) return;
+        try
+        {
+            using var db = new ShoeStoreEntities();
+            var skus = items.Keys.ToList();
+            var products = db.product.Where(p => skus.Contains(p.sku)).ToList();
+            if (products.Count != items.Count)
+            { Error("Состав каталога изменился. Откройте заказ заново."); return; }
+            var calculator = new WSUniversalLib.Calculation();
+            long total = 0;
+            decimal cost = 0;
+            var rows = new List<string>();
+            foreach (var p in products)
+            {
+                int count = items[p.sku];
+                int units = calculator.GetQuantityForOrder(p.category_id,
+                    p.supplier_id, count, (float)p.price, (float)p.discount_pct);
+                if (units < 0)
+                { Error($"Проверьте цену, скидку, категорию, поставщика и количество для {p.sku}."); return; }
+                total += units;
+                cost += count * p.FinalPrice;
+                rows.Add($"{p.sku} × {count} — {units} усл. ед.");
+            }
+            MessageBox.Show(this, string.Join("\n", rows) +
+                $"\n\nОбъём закупки: {total} усл. ед.\nСтоимость товаров со скидкой: {cost:N2} ₽",
+                "Расчёт закупки", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) when (Store.IsDataError(ex))
+        { Error("Не удалось получить товары. Проверьте подключение к базе."); }
+    }
+
     private void Save_Click(object sender, RoutedEventArgs e)
     {
         if (Status.SelectedItem == null || Point.SelectedItem == null || Customer.SelectedItem == null)
         { Error("Выберите статус, адрес пункта выдачи и покупателя."); return; }
         if (Ordered.SelectedDate == null || Delivery.SelectedDate == null || Delivery.SelectedDate < Ordered.SelectedDate)
         { Error("Заполните обе даты. Дата выдачи должна быть не раньше даты заказа."); return; }
-        if (Lines.Children.Count == 0)
-        { Error("Добавьте хотя бы одну позицию заказа."); return; }
-
-        var items = new Dictionary<string, int>();
-        foreach (DockPanel row in Lines.Children)
-        {
-            if (((ComboBox)row.Children[2]).SelectedItem is not string sku)
-            { Error("Выберите артикул в каждой строке или уберите незаполненную позицию."); return; }
-            if (!int.TryParse(((TextBox)row.Children[1]).Text, out int quantity) || quantity <= 0)
-            { Error("Для каждого артикула укажите целое количество больше нуля."); return; }
-            if (items.ContainsKey(sku))
-            { Error($"Артикул {sku} повторяется. Укажите общее количество в одной строке."); return; }
-            items.Add(sku, quantity);
-        }
+        var items = ReadItems();
+        if (items == null) return;
         try
         {
             using var db = new ShoeStoreEntities();

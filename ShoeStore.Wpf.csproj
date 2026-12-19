@@ -34,6 +34,10 @@
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <ProjectReference Include="WSUniversalLib\WSUniversalLib.csproj">
+      <Project>{1B52FC9E-0382-403E-953F-BAECA4E6F011}</Project>
+      <Name>WSUniversalLib</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator></ApplicationDefinition>

@@ -1,0 +1,20 @@
+ServiceMonitor для Windows x64
+
+Откройте папку ServiceMonitor в Visual Studio с поддержкой CMake и C++.
+Соберите цель ServiceMonitor. Для однократной проверки выполните
+.\ServiceMonitor.exe --check
+Без аргументов программа повторяет проверку каждые 5 секунд. Выход — Ctrl+C.
+Проверяются локальная служба MSSQL$SQLEXPRESS и процесс ShoeStore.Wpf.exe.
+Монитор не перезапускает программы и не проверяет доступность отдельных баз.
+
+Для работы как службы Windows скопируйте собранный ServiceMonitor.exe
+в защищённую папку C:\Program Files\ShoeStore. В PowerShell от администратора выполните
+sc.exe create ShoeStoreMonitor binPath= '"C:\Program Files\ShoeStore\ServiceMonitor.exe" --service' start= demand obj= 'NT AUTHORITY\LocalService'
+sc.exe start ShoeStoreMonitor
+sc.exe query ShoeStoreMonitor
+
+Первый результат и изменения состояния направляются в журнал Windows
+«Приложение», источник ShoeStoreMonitor, событие 1. Текст доступен в сведениях о событии.
+Для остановки и удаления регистрации службы выполните
+sc.exe stop ShoeStoreMonitor
+sc.exe delete ShoeStoreMonitor
