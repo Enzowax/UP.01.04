@@ -7,7 +7,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Data.Entity;
 using System.IO;
-using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using ShoeStore.Data;
@@ -17,7 +16,7 @@ namespace ShoeStore;
 internal sealed class Account
 {
     public const string GuestRole = "Гость";
-    public const string CustomerRole = "Клиент";
+    public const string CustomerRole = "Авторизированный клиент";
     public const string ManagerRole = "Менеджер";
     public const string AdministratorRole = "Администратор";
 
@@ -43,54 +42,14 @@ internal sealed class Store
     {
         using var model = new ShoeStoreEntities();
         var account = await model.user
-            .Where(user => user.login == login)
-            .Select(user => new { Name = user.full_name, Hash = user.password_hash, Role = user.user_role.name })
+            .Where(u => u.login == login)
+            .Select(u => new { u.full_name, u.password, Role = u.user_role.name })
             .FirstOrDefaultAsync();
 
-        if (account is null)
+        if (account == null || account.password != password)
             return null;
 
-        var signedIn = new Account(account.Name, account.Role);
-        if (!signedIn.CanViewOrders && signedIn.Role != Account.CustomerRole)
-            return null;
-
-        bool passwordMatches = await Task.Run(() => VerifyPassword(password, account.Hash));
-        return passwordMatches ? signedIn : null;
-    }
-
-    private static bool VerifyPassword(string password, string storedHash)
-    {
-        var parts = storedHash.Split('$');
-        if (parts.Length != 4 || parts[0] != "pbkdf2_sha256" ||
-            !int.TryParse(parts[1], out int iterations) || iterations is < 1 or > 2_000_000)
-            return false;
-
-        try
-        {
-            if (parts[2].Length != 32 || parts[3].Length != 64)
-                return false;
-
-            byte[] salt = DecodeHex(parts[2]);
-            byte[] expected = DecodeHex(parts[3]);
-            using var derivation = new Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA256);
-            byte[] actual = derivation.GetBytes(expected.Length);
-            int difference = 0;
-            for (int i = 0; i < expected.Length; i++)
-                difference |= actual[i] ^ expected[i];
-            return difference == 0;
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
-    }
-
-    private static byte[] DecodeHex(string hex)
-    {
-        var bytes = new byte[hex.Length / 2];
-        for (int i = 0; i < bytes.Length; i++)
-            bytes[i] = Convert.ToByte(hex.Substring(i * 2, 2), 16);
-        return bytes;
+        return new Account(account.full_name, account.Role);
     }
 
     public async Task<List<product>> GetProductsAsync()
@@ -126,13 +85,20 @@ internal sealed class Store
             .ToListAsync();
     }
 
+    internal static string PhotoFile(string name)
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "images", Path.GetFileName(name));
+        // В Excel указаны JPG, часть исходных изображений поставляется в PNG.
+        return File.Exists(path) ? path : Path.ChangeExtension(path, ".png");
+    }
+
     internal static BitmapImage LoadPhoto(string? relativePath)
     {
         if (string.IsNullOrWhiteSpace(relativePath))
             return Placeholder;
 
         string fileName = Path.GetFileName(relativePath);
-        string file = Path.Combine(AppContext.BaseDirectory, "images", fileName);
+        string file = PhotoFile(fileName);
         if (!File.Exists(file))
             return Placeholder;
 

@@ -159,7 +159,7 @@
     <Property Name="role_id" Type="int" Nullable="false"/>
     <Property Name="full_name" Type="nvarchar" Nullable="false" MaxLength="200"/>
     <Property Name="login" Type="nvarchar" Nullable="false" MaxLength="256"/>
-    <Property Name="password_hash" Type="nvarchar" Nullable="false" MaxLength="200"/>
+    <Property Name="password" Type="nvarchar" Nullable="false" MaxLength="200"/>
   </EntityType>
   <EntityType Name="user_role">
     <Key>
@@ -483,7 +483,7 @@
     <Property Name="role_id" Type="Int32" Nullable="false"/>
     <Property Name="full_name" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false"/>
     <Property Name="login" Type="String" Nullable="false" MaxLength="256" Unicode="true" FixedLength="false"/>
-    <Property Name="password_hash" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false"/>
+    <Property Name="password" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false"/>
     <NavigationProperty Name="customer_order" Relationship="ShoeStore.Data.FK__customer___custo__5FB337D6" FromRole="user" ToRole="customer_order"/>
     <NavigationProperty Name="user_role" Relationship="ShoeStore.Data.FK__app_user__role_i__5629CD9C" FromRole="user" ToRole="user_role"/>
   </EntityType>
@@ -741,7 +741,7 @@
           <ScalarProperty Name="role_id" ColumnName="role_id"/>
           <ScalarProperty Name="full_name" ColumnName="full_name"/>
           <ScalarProperty Name="login" ColumnName="login"/>
-          <ScalarProperty Name="password_hash" ColumnName="password_hash"/>
+          <ScalarProperty Name="password" ColumnName="password"/>
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

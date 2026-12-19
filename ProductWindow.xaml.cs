@@ -179,12 +179,12 @@ public partial class ProductWindow : Window
 
     private void RemoveOldPhoto()
     {
-        if (string.IsNullOrWhiteSpace(oldPhoto)) return;
+        if (oldPhoto == null || string.IsNullOrWhiteSpace(oldPhoto)) return;
         try
         {
             using var db = new ShoeStoreEntities();
             if (!db.product.Any(p => p.photo_path == oldPhoto))
-                RemoveFile(Path.Combine(AppContext.BaseDirectory, "images", Path.GetFileName(oldPhoto)));
+                RemoveFile(Store.PhotoFile(oldPhoto));
         }
         catch (Exception ex) when (Store.IsDataError(ex))
         { Error("Изменения записаны. Проверьте наличие прежнего фото в папке images."); }
